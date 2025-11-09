@@ -1,5 +1,7 @@
 import re, random
 from colorama import Fore, init
+from datetime import datetime
+import pytz
 
 init(autoreset=True)
 
@@ -68,6 +70,7 @@ def show_help():
     print(Fore.GREEN+"- Tell a joke (say 'joke)")
     print(Fore.GREEN+"- To get the weather (say 'weather')")
     print(Fore.GREEN+"- For some news (say 'news')")
+    print(Fore.GREEN+"- For the local time in a country (say 'time')")
     print(Fore.CYAN+"Type 'exit' or 'bye' to end.\n")
 
 def weather():
@@ -85,6 +88,35 @@ def weather():
 
 def news():
     print(Fore.MAGENTA+f"TravelBot: {random.choice(news_headlines)}")
+
+from datetime import datetime
+import pytz
+
+def time():
+
+    timezones = {
+        'New York': 'America/New_York',
+        'London': 'Europe/London',
+        'Tokyo': 'Asia/Tokyo',
+        'Sydney': 'Australia/Sydney',
+        'Mumbai': 'Asia/Kolkata',
+        'Paris': 'Europe/Paris',
+        'Dubai': 'Asia/Dubai',
+        'Los Angeles': 'America/Los_Angeles'
+    }
+
+    print(Fore.MAGENTA+"Travel Bot: Enter the name of the city.")
+    print(Fore.GREEN+" Dubai\n London\n Tokyo\n Sydney\n Mumbai\n Paris\n Dubai\n Los Angeles\n ")
+    city=input(Fore.YELLOW+"You: ").title()
+    timezone = timezones.get(city)
+
+    if timezone:
+        utc_time = datetime.now(pytz.utc)
+        local_time = utc_time.astimezone(pytz.timezone(timezone))
+        print(Fore.GREEN+f"Current time in {city}: {local_time.strftime('%Y-%m-%d %H:%M:%S')}")
+    else:
+        print(Fore.RED+"I think you spelt the city wrong")
+
 
 def chat():
     print(Fore.CYAN+"Hello I'm TravelBot.")
@@ -107,6 +139,8 @@ def chat():
             weather()
         elif "news" in user_input or "events" in user_input:
             news()
+        elif "time" in user_input or "date" in user_input:
+            time()
         elif "exit" in user_input or "bye" in user_input:
             print(Fore.CYAN+"TravelBot: Safe travels! Goodbye!")
             break
